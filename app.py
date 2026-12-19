@@ -35,10 +35,10 @@ def load_model():
         str(BASE_DIR / "xgb_final_model.json")
     )
 
-    with open(BASE_DIR / "models/threshold.json") as f:
+    with open(BASE_DIR / "threshold.json") as f:
         threshold = json.load(f)["threshold"]
 
-    with open(BASE_DIR / "models/feature_names.json") as f:
+    with open(BASE_DIR / "feature_names.json") as f:
         feature_names = json.load(f)
 
     return model, threshold, feature_names
