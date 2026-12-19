@@ -32,7 +32,7 @@ def load_model():
     model = XGBClassifier()
 
     model.load_model(
-        str(BASE_DIR / "models/xgb_final_model.json")
+        str(BASE_DIR / "xgb_final_model.json")
     )
 
     with open(BASE_DIR / "models/threshold.json") as f:
