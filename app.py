@@ -48,7 +48,7 @@ def load_model():
 @st.cache_data
 def load_reference():
     return pd.read_csv(
-        BASE_DIR / "data/health_reference.csv"
+        BASE_DIR / "health_reference.csv"
     )
 
 
