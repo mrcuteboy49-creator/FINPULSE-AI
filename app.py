@@ -18,7 +18,7 @@ st.set_page_config(
     layout="wide"
 )
 
-BASE_DIR = Path(__file__).resolve().parents[1]
+BASE_DIR = Path(__file__).resolve().parent
 
 # -----------------------------------
 # LOAD SAVED MODELS AND DATA
