@@ -18,88 +18,114 @@ st.set_page_config(
     layout="wide"
 )
 
-
 st.markdown("""
 <style>
 
 /* MAIN BACKGROUND */
 .stApp {
-    background: linear-gradient(135deg, #07111F 0%, #0B1930 100%);
-    color: #EAF2FF;
+    background: #101820;
+    color: #F4F0E8;
 }
 
-/* MAIN CONTENT */
+/* CONTENT AREA */
 .block-container {
     padding-top: 2rem;
     padding-bottom: 2rem;
+    max-width: 1450px;
 }
 
 /* SIDEBAR */
 [data-testid="stSidebar"] {
-    background: #0A1628;
-    border-right: 1px solid #1E3555;
+    background: #0B1218;
+    border-right: 1px solid #30433D;
 }
 
 /* SIDEBAR TEXT */
 [data-testid="stSidebar"] * {
-    color: #DCE8F8;
+    color: #E5E7EB;
 }
 
 /* HEADINGS */
 h1, h2, h3 {
-    color: #F4F8FF !important;
+    color: #F4F0E8 !important;
     font-weight: 700 !important;
 }
 
-/* NORMAL TEXT */
+/* BODY TEXT */
 p, label, .stMarkdown {
-    color: #C5D4E8;
+    color: #C5CEC9;
 }
 
 /* METRIC CARDS */
 [data-testid="stMetric"] {
-    background: #11243D;
-    border: 1px solid #24466C;
-    padding: 18px;
+    background: #1B2A2A;
+    border: 1px solid #345047;
+    padding: 20px;
     border-radius: 14px;
+}
+
+/* METRIC VALUES */
+[data-testid="stMetricValue"] {
+    color: #42D6A4;
 }
 
 /* BUTTONS */
 .stButton > button {
-    background: #2563EB;
-    color: white;
-    border: none;
-    border-radius: 10px;
-    padding: 0.55rem 1rem;
-    font-weight: 600;
+    background: #42D6A4;
+    color: #101820;
+    border: 1px solid #42D6A4;
+    border-radius: 9px;
+    font-weight: 700;
+    transition: 0.2s ease;
 }
 
 .stButton > button:hover {
-    background: #1D4ED8;
-    color: white;
-    border: 1px solid #60A5FA;
+    background: #D8B979;
+    color: #101820;
+    border-color: #D8B979;
 }
 
-/* INPUT FIELDS */
+/* INPUTS */
 .stTextInput input,
 .stNumberInput input,
 .stSelectbox div[data-baseweb="select"] {
-    background: #11243D;
-    color: white;
+    background: #1B2A2A;
+    color: #F4F0E8;
+    border: 1px solid #456056;
     border-radius: 8px;
 }
 
 /* FILE UPLOADER */
 [data-testid="stFileUploader"] {
-    background: #11243D;
-    border: 1px dashed #3B82F6;
+    background: #1B2A2A;
+    border: 1px dashed #42D6A4;
     border-radius: 12px;
-    padding: 12px;
+    padding: 14px;
+}
+
+/* TABS */
+.stTabs [data-baseweb="tab"] {
+    color: #C5CEC9;
+}
+
+.stTabs [aria-selected="true"] {
+    color: #42D6A4 !important;
+    border-bottom-color: #42D6A4 !important;
 }
 
 /* DIVIDERS */
 hr {
-    border-color: #24466C;
+    border-color: #345047;
+}
+
+/* LINKS */
+a {
+    color: #42D6A4 !important;
+}
+
+/* SUCCESS MESSAGES */
+[data-testid="stAlert"] {
+    border-radius: 10px;
 }
 
 </style>
