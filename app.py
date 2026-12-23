@@ -18,6 +18,93 @@ st.set_page_config(
     layout="wide"
 )
 
+
+st.markdown("""
+<style>
+
+/* MAIN BACKGROUND */
+.stApp {
+    background: linear-gradient(135deg, #07111F 0%, #0B1930 100%);
+    color: #EAF2FF;
+}
+
+/* MAIN CONTENT */
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+/* SIDEBAR */
+[data-testid="stSidebar"] {
+    background: #0A1628;
+    border-right: 1px solid #1E3555;
+}
+
+/* SIDEBAR TEXT */
+[data-testid="stSidebar"] * {
+    color: #DCE8F8;
+}
+
+/* HEADINGS */
+h1, h2, h3 {
+    color: #F4F8FF !important;
+    font-weight: 700 !important;
+}
+
+/* NORMAL TEXT */
+p, label, .stMarkdown {
+    color: #C5D4E8;
+}
+
+/* METRIC CARDS */
+[data-testid="stMetric"] {
+    background: #11243D;
+    border: 1px solid #24466C;
+    padding: 18px;
+    border-radius: 14px;
+}
+
+/* BUTTONS */
+.stButton > button {
+    background: #2563EB;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 0.55rem 1rem;
+    font-weight: 600;
+}
+
+.stButton > button:hover {
+    background: #1D4ED8;
+    color: white;
+    border: 1px solid #60A5FA;
+}
+
+/* INPUT FIELDS */
+.stTextInput input,
+.stNumberInput input,
+.stSelectbox div[data-baseweb="select"] {
+    background: #11243D;
+    color: white;
+    border-radius: 8px;
+}
+
+/* FILE UPLOADER */
+[data-testid="stFileUploader"] {
+    background: #11243D;
+    border: 1px dashed #3B82F6;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+/* DIVIDERS */
+hr {
+    border-color: #24466C;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
 BASE_DIR = Path(__file__).resolve().parent
 
 # -----------------------------------
