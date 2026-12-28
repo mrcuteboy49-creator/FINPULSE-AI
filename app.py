@@ -19,6 +19,38 @@ st.set_page_config(
 )
 
 st.markdown("""
+/* PREMIUM MODULE CARDS */
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: #1B2A2A !important;
+    border: 1px solid #345047 !important;
+    border-radius: 14px !important;
+}
+
+/* CARD TEXT VISIBILITY */
+[data-testid="stVerticalBlockBorderWrapper"] p,
+[data-testid="stVerticalBlockBorderWrapper"] h1,
+[data-testid="stVerticalBlockBorderWrapper"] h2,
+[data-testid="stVerticalBlockBorderWrapper"] h3,
+[data-testid="stVerticalBlockBorderWrapper"] span {
+    color: #F4F0E8 !important;
+}
+
+/* WARNING / INFO BOX */
+[data-testid="stAlert"] {
+    background-color: #26352F !important;
+    border: 1px solid #D8B979 !important;
+    color: #F4F0E8 !important;
+}
+
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] span {
+    color: #F4F0E8 !important;
+}
+
+/* TOP HEADER */
+[data-testid="stHeader"] {
+    background-color: #101820 !important;
+}
 <style>
 
 /* MAIN BACKGROUND */
