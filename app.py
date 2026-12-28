@@ -2,7 +2,7 @@
 import streamlit as st
 import pandas as pd
 import numpy as np
-import shap 
+import shap
 import json
 import matplotlib.pyplot as plt
 
@@ -18,39 +18,11 @@ st.set_page_config(
     layout="wide"
 )
 
+# -----------------------------------
+# PREMIUM MIDNIGHT EMERALD THEME
+# -----------------------------------
+
 st.markdown("""
-/* PREMIUM MODULE CARDS */
-[data-testid="stVerticalBlockBorderWrapper"] {
-    background-color: #1B2A2A !important;
-    border: 1px solid #345047 !important;
-    border-radius: 14px !important;
-}
-
-/* CARD TEXT VISIBILITY */
-[data-testid="stVerticalBlockBorderWrapper"] p,
-[data-testid="stVerticalBlockBorderWrapper"] h1,
-[data-testid="stVerticalBlockBorderWrapper"] h2,
-[data-testid="stVerticalBlockBorderWrapper"] h3,
-[data-testid="stVerticalBlockBorderWrapper"] span {
-    color: #F4F0E8 !important;
-}
-
-/* WARNING / INFO BOX */
-[data-testid="stAlert"] {
-    background-color: #26352F !important;
-    border: 1px solid #D8B979 !important;
-    color: #F4F0E8 !important;
-}
-
-[data-testid="stAlert"] p,
-[data-testid="stAlert"] span {
-    color: #F4F0E8 !important;
-}
-
-/* TOP HEADER */
-[data-testid="stHeader"] {
-    background-color: #101820 !important;
-}
 <style>
 
 /* MAIN BACKGROUND */
@@ -66,13 +38,17 @@ st.markdown("""
     max-width: 1450px;
 }
 
+/* TOP HEADER */
+[data-testid="stHeader"] {
+    background: #101820;
+}
+
 /* SIDEBAR */
 [data-testid="stSidebar"] {
     background: #0B1218;
     border-right: 1px solid #30433D;
 }
 
-/* SIDEBAR TEXT */
 [data-testid="stSidebar"] * {
     color: #E5E7EB;
 }
@@ -83,7 +59,7 @@ h1, h2, h3 {
     font-weight: 700 !important;
 }
 
-/* BODY TEXT */
+/* GENERAL TEXT */
 p, label, .stMarkdown {
     color: #C5CEC9;
 }
@@ -98,11 +74,12 @@ p, label, .stMarkdown {
 
 /* METRIC VALUES */
 [data-testid="stMetricValue"] {
-    color: #42D6A4;
+    color: #42D6A4 !important;
 }
 
 /* BUTTONS */
-.stButton > button {
+.stButton > button,
+.stFormSubmitButton > button {
     background: #42D6A4;
     color: #101820;
     border: 1px solid #42D6A4;
@@ -111,7 +88,8 @@ p, label, .stMarkdown {
     transition: 0.2s ease;
 }
 
-.stButton > button:hover {
+.stButton > button:hover,
+.stFormSubmitButton > button:hover {
     background: #D8B979;
     color: #101820;
     border-color: #D8B979;
@@ -135,6 +113,25 @@ p, label, .stMarkdown {
     padding: 14px;
 }
 
+/* PLATFORM MODULE CARDS */
+div[data-testid="stAlert"] {
+    background: #1B2A2A !important;
+    border: 1px solid #345047 !important;
+    border-radius: 14px !important;
+    color: #F4F0E8 !important;
+}
+
+div[data-testid="stAlert"] p,
+div[data-testid="stAlert"] span {
+    color: #F4F0E8 !important;
+}
+
+/* WARNING BOX */
+div[data-testid="stAlert"][kind="warning"] {
+    background: #26352F !important;
+    border: 1px solid #D8B979 !important;
+}
+
 /* TABS */
 .stTabs [data-baseweb="tab"] {
     color: #C5CEC9;
@@ -155,9 +152,20 @@ a {
     color: #42D6A4 !important;
 }
 
-/* SUCCESS MESSAGES */
-[data-testid="stAlert"] {
+/* PROGRESS BAR */
+.stProgress > div > div > div > div {
+    background-color: #42D6A4;
+}
+
+/* DATAFRAME */
+[data-testid="stDataFrame"] {
+    border: 1px solid #345047;
     border-radius: 10px;
+}
+
+/* FOOTER */
+footer {
+    visibility: hidden;
 }
 
 </style>
@@ -187,7 +195,6 @@ def load_model():
         feature_names = json.load(f)
 
     return model, threshold, feature_names
-   
 
 
 @st.cache_data
@@ -261,6 +268,7 @@ st.sidebar.caption(
 if page == "Executive Dashboard":
 
     st.title("FINPULSE AI")
+
     st.subheader(
         "Financial Health Intelligence & Early-Warning System"
     )
@@ -282,11 +290,20 @@ if page == "Executive Dashboard":
 
     col1, col2, col3 = st.columns(3)
 
-    col1.info("**Risk Assessment**\n\nEstimate bankruptcy risk using XGBoost.")
+    col1.info(
+        "**Risk Assessment**\n\n"
+        "Estimate bankruptcy risk using XGBoost."
+    )
 
-    col2.info("**Financial Health**\n\nAnalyse four financial dimensions.")
+    col2.info(
+        "**Financial Health**\n\n"
+        "Analyse four financial dimensions."
+    )
 
-    col3.info("**Cash-Flow Simulator**\n\nTest hypothetical financial stress scenarios.")
+    col3.info(
+        "**Cash-Flow Simulator**\n\n"
+        "Test hypothetical financial stress scenarios."
+    )
 
     st.warning(
         "Research prototype based on historical Taiwanese company data "
@@ -391,6 +408,7 @@ elif page == "Bankruptcy Risk Assessment":
                     "This is a model score, not a calibrated real-world "
                     "probability of bankruptcy."
                 )
+
                 # SHAP EXPLAINABILITY
 
                 st.divider()
@@ -454,6 +472,7 @@ elif page == "Bankruptcy Risk Assessment":
 
                 except Exception as e:
                     st.error(f"SHAP explanation error: {e}")
+
 # -----------------------------------
 # FINANCIAL HEALTH SCORE
 # -----------------------------------
